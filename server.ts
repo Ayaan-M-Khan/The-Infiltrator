@@ -13,7 +13,8 @@ import { WebSocketServer, WebSocket } from 'ws';
 import { createServer as createViteServer } from 'vite';
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT ?? 3000);
+const production = process.env.NODE_ENV === 'production' || process.argv.includes('--production');
 
 app.use(express.json() as any);
 
@@ -1098,23 +1099,26 @@ async function startServer() {
   });
 
   // Vite middleware in dev mode, static serving in production
-  if (process.env.NODE_ENV !== 'production') {
+  if (!production) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares as any);
   } else {
-  const distPath = path.join(process.cwd(), 'dist');
-  app.use(express.static(distPath) as any);
-  app.get('*', (_req, res) => {
-    res.sendFile(path.join(distPath, 'index.html'));
-  });
-}
+    const distPath = path.join(process.cwd(), 'dist');
+    app.use(express.static(distPath));
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(distPath, 'index.html'));
+    });
+  }
 
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`The Infiltrator Realtime Game Server running on port ${PORT}`);
   });
 }
 
-startServer();
+startServer().catch((error) => {
+  console.error('The Infiltrator could not start:', error);
+  process.exit(1);
+});
