@@ -2504,7 +2504,7 @@ function InfiltratorApp() {
   // Auto-join if user loaded via direct invite link with autoJoin flag, OR reconnect cached session on tab refresh!
   useEffect(() => {
     if (inviteInfo.autoJoin && inviteInfo.roomId) {
-      handleJoinRoom(inviteInfo.roomId, 'Player 2', '🕵️', inviteInfo.password);
+      handleJoinRoom(inviteInfo.roomId, 'Player 2', '🕵️', inviteInfo.password ?? undefined);
     } else if (cachedSession && cachedSession.roomId && cachedSession.sessionToken) {
       const { roomId: cRoomId, playerId: cPlayerId, sessionToken: cToken, playerName, playerAvatar } = cachedSession;
       setRoomId(cRoomId);

@@ -11,7 +11,7 @@ interface RoundResolutionModalProps {
   players: Player[];
   onNextRound: () => void;
   onClose?: () => void;
-  roundNumber?: number;
+  roundNumber: number;
   targetScore?: number;
   isHost?: boolean;
   gameMode?: string;
