@@ -1,8 +1,8 @@
 # The Infiltrator
 
-The project version is in [package.json](package.json).
-
 A browser-based word game for friends. Players submit clues, study a shared word grid, and vote on who has been bluffing. The game supports online rooms and pass-and-play.
+
+[Source release v0.1.1](https://github.com/Ayaan-M-Khan/The-Infiltrator/releases/tag/v0.1.1) · [Package metadata](package.json)
 
 ## Run locally
 
@@ -19,4 +19,9 @@ Run `bun run lint` for the TypeScript check or `bun run build` to bundle the cli
 
 ## Production
 
-Run `bun run build` followed by `bun run start`. Set `PORT` to use a port other than 3000.
+```sh
+bun run build
+bun run start
+```
+
+Set `PORT` to use a port other than 3000.
